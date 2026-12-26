@@ -1,0 +1,204 @@
+/*
+ * styles.css — 预览渲染样式（GFM 风格）。
+ * 颜色集中为 CSS 变量 + light-dark()（浅/深色），尺寸用相对单位 rem/em。
+ * 换主题只需改 :root 变量。
+ */
+
+:root {
+    --text-color: light-dark(#1d1d1f, #e6e6e6);
+    --bg-color: light-dark(#ffffff, #1e1e1e);
+    --code-bg: light-dark(#f5f5f7, #2a2a2c);
+    --border-color: light-dark(#d2d2d7, #3a3a3c);
+    --link-color: light-dark(#0066cc, #4d9fff);
+    --muted-color: light-dark(#6e6e73, #98989d);
+    --accent-color: light-dark(#ff6b00, #ff9f40);
+    /* accent 色上的前景色（勾选标记等） */
+    --on-accent-color: #ffffff;
+    --content-width: 48rem;
+    /* 顶部装饰线尺寸（抽变量，避免散落字面量） */
+    --deco-line-height: 3px;
+    --deco-line-radius: 2px;
+    --deco-line-opacity: 0.5;
+    /* Mermaid 连线粗细：数值越大越粗（建议档：1px 细 / 1.5px 标准 / 2px 粗 / 3px 很粗） */
+    --mermaid-line-width: 2.5px;
+    /* 统一搜索高亮（v1.4，与编辑栏的系统查找黄一致）：全部匹配半透明，当前项实色 + 深色文字 */
+    --search-match-bg: light-dark(rgb(255 214 10 / 0.35), rgb(255 214 10 / 0.30));
+    --search-current-bg: rgb(255 214 10);
+    --search-current-fg: #1d1d1f;
+}
+
+/* 统一搜索高亮（CSS Custom Highlight API，PreviewWebView.searchJS 维护） */
+::highlight(rmd-search) {
+    background-color: var(--search-match-bg);
+}
+::highlight(rmd-search-current) {
+    background-color: var(--search-current-bg);
+    color: var(--search-current-fg);
+}
+
+/* 字体策略（v3）：全端系统默认，不特地规定字体。系统默认字体（-apple-system /
+   SF Pro）遇到 CJK 共享码位标点（弯引号等）经系统的 .CJKSymbolsFallback 机制
+   自动回退为中文全角字形，跟随系统字体设置变化，无需任何特设路由。 */
+* { box-sizing: border-box; }
+html { background: var(--bg-color); }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+    color: var(--text-color);
+    background: var(--bg-color);
+    line-height: 1.6;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 2rem 1.5rem 6rem;
+    position: relative;
+}
+
+/* 预览区顶部渐变装饰线（accent 色，暗示"预览开始"） */
+body::before {
+    content: '';
+    display: block;
+    height: var(--deco-line-height);
+    background: linear-gradient(90deg, var(--accent-color) 0%, transparent 70%);
+    /* 负 margin 把装饰线撑进 body 的 padding 区（不超出 html，不产生横向滚动） */
+    margin: -2rem -1.5rem 1.8rem;
+    border-radius: var(--deco-line-radius);
+    opacity: var(--deco-line-opacity);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    line-height: 1.25;
+    margin: 1.5em 0 0.5em;
+    font-weight: 600;
+}
+h1 { font-size: 1.9em; border-bottom: 1px solid var(--border-color); padding-bottom: 0.3em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border-color); padding-bottom: 0.3em; }
+h3 { font-size: 1.25em; }
+h4 { font-size: 1.05em; }
+
+p { margin: 0 0 1em; }
+a { color: var(--link-color); }
+
+code, pre {
+    font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+}
+code {
+    background: var(--code-bg);
+    padding: 0.15em 0.35em;
+    border-radius: 0.3em;
+}
+pre {
+    background: var(--code-bg);
+    padding: 1em;
+    border-radius: 0.5em;
+    overflow: auto;
+    margin: 0 0 1em;
+}
+pre code { background: none; padding: 0; font-size: 1em; }
+
+blockquote {
+    margin: 0 0 1em;
+    padding: 0 1em;
+    color: var(--muted-color);
+    border-left: 0.25em solid var(--border-color);
+}
+
+table { border-collapse: collapse; margin: 0 0 1em; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--border-color); padding: 0.4em 0.7em; text-align: left; }
+/* GFM 列对齐（HTMLVisitor 输出 align 属性；上面的 text-align 会压过它，故显式映射） */
+th[align="center"], td[align="center"] { text-align: center; }
+th[align="right"], td[align="right"] { text-align: right; }
+th { background: var(--code-bg); font-weight: 600; }
+
+img { max-width: 100%; height: auto; }
+hr { border: none; border-top: 1px solid var(--border-color); margin: 1.5em 0; }
+
+ul, ol { padding-left: 1.5em; }
+li { margin: 0.25em 0; }
+li > p { margin: 0; }
+
+/*
+ * 任务列表 checkbox：appearance:none 自绘。
+ * 原生 checkbox 忽略 width/height，只能 transform:scale 放大（基于固定 native 尺寸，
+ * 不随字号缩放，⌘+ 后错位），且 vertical-align 无法稳定居中。
+ * 自绘后用 em 尺寸（随字号等比缩放）+ 精确 vertical-align，根治对齐问题。
+ * 代价：失去原生 macOS 勾选外观。
+ */
+input[type="checkbox"] {
+    -webkit-appearance: none;
+    appearance: none;
+    /* input 默认 font-size 不继承父级（UA 自带），导致 em 基于固定小字号、
+       既显小又不随 ⌘+/- 缩放；显式继承后 em 基于 body 字号，等比跟随。 */
+    font-size: inherit;
+    width: 1.15em;
+    height: 1.15em;
+    margin: 0 0.55em 0 0;
+    /* em 随字号；负值微调让方框与正文 x-height 视觉居中 */
+    vertical-align: -0.18em;
+    border: 0.12em solid var(--muted-color);
+    border-radius: 0.3em;
+    background: var(--bg-color);
+    position: relative;
+    cursor: default;
+    flex: none;
+}
+input[type="checkbox"]:checked {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+/* 自绘勾选标记：白色对勾，em 尺寸随字号 */
+input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    left: 0.32em;
+    top: 0.08em;
+    width: 0.28em;
+    height: 0.6em;
+    border: solid var(--on-accent-color);
+    border-width: 0 0.14em 0.14em 0;
+    transform: rotate(45deg);
+}
+/* 任务列表项：去掉项目符号，checkbox 与正文同行 */
+li:has(> input[type="checkbox"]) {
+    list-style: none;
+    margin-left: -0.6em;
+}
+/* 任务项的段落转 inline，让 checkbox 与文字同一行（默认 <p> 是块级会换行） */
+li:has(> input[type="checkbox"]) > p {
+    display: inline;
+    margin: 0;
+}
+
+/*
+ * Mermaid 连线 / 文字：JS 只做 initialize(theme) + run()（见 PreviewWebView.mermaidInitRunJS），
+ * 不设 themeVariables.lineColor（实测对 flowchart 边线不生效）——颜色全靠这里覆盖。
+ * 各图表类型的连线 class 逐个列出（grep mermaid.js 确认的真实 class）：flowchart（edge-thickness-* /
+ * flowchart-link / edgePaths 容器）、sequence（messageLine* / actor-line）、class（relation）、
+ * state（transition）。
+ * 粗细改 :root 的 --mermaid-line-width；!important 覆盖 Mermaid 运行时的内联 stroke-width。
+ */
+.mermaid .edge-thickness-normal,
+.mermaid .edge-thickness-thick,
+.mermaid .flowchart-link,
+.mermaid .edgePaths path,
+.mermaid [class*="messageLine"],
+.mermaid .actor-line,
+.mermaid .relation,
+.mermaid .transition {
+    stroke: var(--accent-color) !important;
+    stroke-width: var(--mermaid-line-width) !important;
+}
+
+/* 箭头头（marker）：Mermaid 默认填固定灰（#444 等），覆盖为主题强调色 */
+.mermaid marker path,
+.mermaid marker polygon {
+    fill: var(--accent-color) !important;
+}
+
+/* 文字：框外文字（sequence 消息 / actor 名、gantt 任务、pie 图例、state 转移标签）深色下常偏弱糊成一团，
+   统一用正文色保证对比度。.mermaid text 命中所有 SVG 文字（含节点内），但安全：--text-color 与 Mermaid
+   默认节点填充同向（浅主题深字 / 深主题浅字），对比度有保障；用户 style nodeId fill:..,color:.. 反向配色时，
+   Mermaid 以内联 style="fill:.. !important" 应用，级联压过本规则，用户配色仍生效。 */
+.mermaid text {
+    fill: var(--text-color) !important;
+}

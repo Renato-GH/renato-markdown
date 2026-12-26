@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+
+# Swift Package Manager
+.build/
+.swiftpm/
+# Package.resolved 应提交，不忽略
+
+# Editors
+*.swp
+.vscode/
+.idea/
+
+# 本地测试文档（不入库）
+temp/
