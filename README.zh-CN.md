@@ -6,7 +6,7 @@ Renato Markdown 是一个小巧的 macOS 原生 Markdown 查看和编辑工具�
 
 它和 R 语言的文档格式 R Markdown 没有关系。
 
-<!-- 截图：主窗口，包含大纲、编辑、预览三栏 -->
+![主窗口：大纲、编辑、预览三栏](docs/images/screenshot.zh-CN.png)
 
 ## 功能
 

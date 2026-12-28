@@ -6,7 +6,7 @@ Renato Markdown is a small native macOS app for viewing and editing Markdown fil
 
 It is not related to R Markdown, the document format for the R language.
 
-<!-- Screenshot: main window with outline, editor and preview -->
+![Main window with the outline, editor and preview](docs/images/screenshot.png)
 
 ## Features
 
