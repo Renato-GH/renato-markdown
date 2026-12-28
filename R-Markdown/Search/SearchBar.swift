@@ -19,7 +19,7 @@ struct SearchBar: View {
         HStack(spacing: Spacing.searchBarItems) {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(.secondary)
-            TextField("在文档中查找", text: $search.query)
+            TextField("Find in document", text: $search.query)
                 .textFieldStyle(.plain)
                 .focused($fieldFocused)
                 .onSubmit { search.next() }
@@ -39,14 +39,14 @@ struct SearchBar: View {
                 .lineLimit(1)
             ControlGroup {
                 Button { search.previous() } label: { Image(systemName: "chevron.up") }
-                    .help("上一个（⇧⌘G）")
+                    .help("Previous match (⇧⌘G)")
                 Button { search.next() } label: { Image(systemName: "chevron.down") }
-                    .help("下一个（⌘G）")
+                    .help("Next match (⌘G)")
             }
             .controlGroupStyle(.navigation)
             .fixedSize()
             .disabled(search.highlight.matches.isEmpty)
-            Button("完成") { search.hide() }
+            Button("Done") { search.hide() }
                 .controlSize(.small)
         }
         .padding(.horizontal, Layout.searchBarPaddingH)

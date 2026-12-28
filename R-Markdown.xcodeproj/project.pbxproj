@@ -92,7 +92,7 @@
 				};
 			};
 			buildConfigurationList = 9F8EF33D2FE6CA4F00E04EBD /* Build configuration list for PBXProject "R-Markdown" */;
-			developmentRegion = "zh-Hans";
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,

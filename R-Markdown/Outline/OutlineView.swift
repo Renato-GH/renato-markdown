@@ -75,7 +75,7 @@ private struct OutlineRow: View {
         Button {
             onSelect(item.line)
         } label: {
-            Text(item.title.isEmpty ? "（无标题）" : item.title)
+            Text(item.title.isEmpty ? String(localized: "(Untitled heading)") : item.title)
                 .font(font(for: item.level))
                 .foregroundStyle(.primary)
                 .lineLimit(1)

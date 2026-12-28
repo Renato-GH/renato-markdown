@@ -47,7 +47,7 @@ Renato Markdown 是一个小巧的 macOS 原生 Markdown 查看和编辑工具�
 - macOS 27.0 或更高版本
 - 构建需要 Xcode 27 或更高版本
 - 只在 Apple 芯片的 Mac 上使用过
-- 界面只有简体中文
+- 界面支持英文和简体中文，跟随 macOS 的语言设置
 
 ## 从源码构建
 

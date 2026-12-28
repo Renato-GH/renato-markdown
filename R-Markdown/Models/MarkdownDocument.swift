@@ -47,7 +47,7 @@ final class MarkdownDocument {
 
     /// 显示名（去掉扩展名的文件名；无文件时为"未命名"）。
     var displayName: String {
-        fileURL?.deletingPathExtension().lastPathComponent ?? "未命名"
+        fileURL?.deletingPathExtension().lastPathComponent ?? String(localized: "Untitled")
     }
 
     /// 是否有未保存修改。
@@ -180,11 +180,11 @@ enum MarkdownDocumentError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .noTargetURL:
-            return "没有可保存的目标文件"
+            return String(localized: "There is no file to save to.")
         case .undecodable:
-            return "无法识别文件的文本编码"
+            return String(localized: "The file’s text encoding could not be recognized.")
         case .unencodable(let encoding):
-            return "文件编码（\(String.localizedName(of: encoding))）无法表示当前内容中的部分字符"
+            return String(localized: "The file’s encoding (\(String.localizedName(of: encoding))) can’t represent some of the characters in this document.")
         }
     }
 }

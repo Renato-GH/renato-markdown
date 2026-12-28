@@ -55,7 +55,7 @@ final class AppModel {
             try document.load(from: url)
             externalMonitor.start(url: url, owner: self)
         } catch {
-            loadError = "无法打开「\(url.lastPathComponent)」：\(error.localizedDescription)"
+            loadError = String(localized: "Couldn’t open “\(url.lastPathComponent)”: \(error.localizedDescription)")
         }
     }
 
@@ -66,7 +66,7 @@ final class AppModel {
         panel.canChooseDirectories = false
         panel.canChooseFiles = true
         panel.allowedContentTypes = Self.markdownTypes
-        panel.title = "打开 Markdown 文件"
+        panel.title = String(localized: "Open Markdown File")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         open(url: url)
     }
@@ -76,7 +76,7 @@ final class AppModel {
         // 从未保存的新文档 → 弹保存面板。
         guard let url = document.fileURL else {
             saveAs(
-                title: "保存 Markdown 文件",
+                title: String(localized: "Save Markdown File"),
                 message: "",
                 suggestedName: document.displayName + ".md",
                 directoryURL: nil
@@ -90,8 +90,8 @@ final class AppModel {
         // 从根上堵住原地复活（旧 fileURL 不随 Finder 移动更新）。
         guard FileManager.default.fileExists(atPath: url.path) else {
             saveAs(
-                title: "另存 Markdown 文件",
-                message: "「\(url.lastPathComponent)」已被移动或删除，请选择新的保存位置。",
+                title: String(localized: "Save Markdown File As"),
+                message: String(localized: "“\(url.lastPathComponent)” was moved or deleted. Choose a new place to save it."),
                 suggestedName: url.lastPathComponent,
                 directoryURL: url.deletingLastPathComponent()
             )
@@ -102,9 +102,9 @@ final class AppModel {
         // 与上面的存在性校验对称——检测绑在保存动作本身，不受轮询间隔影响。
         if let diskMtime = MarkdownDocument.modificationDate(of: url), isExternallyModified(diskMtime) {
             guard confirm(
-                message: "「\(url.lastPathComponent)」已被其他程序修改",
-                info: "继续保存会覆盖外部的改动。",
-                action: "覆盖保存"
+                message: String(localized: "“\(url.lastPathComponent)” was changed by another app"),
+                info: String(localized: "Saving now will overwrite those changes."),
+                action: String(localized: "Overwrite")
             ) else { return }
         }
 
@@ -123,14 +123,14 @@ final class AppModel {
             return true
         } catch MarkdownDocumentError.unencodable(let encoding) {
             guard confirm(
-                message: "无法用「\(String.localizedName(of: encoding))」编码保存",
-                info: "当前内容包含该编码无法表示的字符。转为 UTF-8 保存可保留全部内容。",
-                action: "转为 UTF-8 保存"
+                message: String(localized: "Can’t save using the “\(String.localizedName(of: encoding))” encoding"),
+                info: String(localized: "This document contains characters that the encoding can’t represent. Converting to UTF-8 keeps all of them."),
+                action: String(localized: "Convert to UTF-8 and Save")
             ) else { return false }
             document.convertToUTF8()
             return write(to: url)
         } catch {
-            loadError = "保存失败：\(error.localizedDescription)"
+            loadError = String(localized: "Couldn’t save the file: \(error.localizedDescription)")
             return false
         }
     }
@@ -142,7 +142,7 @@ final class AppModel {
         alert.informativeText = info
         alert.alertStyle = .warning
         alert.addButton(withTitle: action)
-        alert.addButton(withTitle: "取消")
+        alert.addButton(withTitle: String(localized: "Cancel"))
         return alert.runModal() == .alertFirstButtonReturn
     }
 
@@ -182,12 +182,12 @@ final class AppModel {
         guard document.isDirty else { return true }
 
         let alert = NSAlert()
-        alert.messageText = "要存储对「\(document.displayName)」的更改吗？"
-        alert.informativeText = "如果不存储，你的更改将丢失。"
+        alert.messageText = String(localized: "Do you want to save the changes you made to “\(document.displayName)”?")
+        alert.informativeText = String(localized: "Your changes will be lost if you don’t save them.")
         alert.alertStyle = .warning
-        alert.addButton(withTitle: "存储")
-        alert.addButton(withTitle: "不存储")
-        alert.addButton(withTitle: "取消")
+        alert.addButton(withTitle: String(localized: "unsavedChanges.save", defaultValue: "Save"))
+        alert.addButton(withTitle: String(localized: "Don’t Save"))
+        alert.addButton(withTitle: String(localized: "Cancel"))
 
         switch alert.runModal() {
         case .alertFirstButtonReturn: // 存储：保存成功（isDirty 归零）才放行
@@ -214,7 +214,7 @@ final class AppModel {
         guard let diskMtime = MarkdownDocument.modificationDate(of: url) else {
             // 文件已不存在（被移动 / 删除）
             externalMonitor.stop()
-            externalFileError = "「\(url.lastPathComponent)」已被移动或删除。"
+            externalFileError = String(localized: "“\(url.lastPathComponent)” was moved or deleted.")
             return
         }
 
@@ -222,7 +222,7 @@ final class AppModel {
 
         if document.isDirty {
             // 有未保存修改：提示用户，避免静默丢失；暂停轮询防止反复弹窗。
-            pendingExternalReloadMessage = "「\(url.lastPathComponent)」已被其他程序修改。重新加载将丢失你当前的修改。"
+            pendingExternalReloadMessage = String(localized: "“\(url.lastPathComponent)” was changed by another app. Reloading will discard your unsaved changes.")
             pendingExternalReload = true
             externalMonitor.stop()
         } else {
@@ -244,7 +244,7 @@ final class AppModel {
         do {
             try document.load(from: url)
         } catch {
-            externalFileError = "重新加载「\(url.lastPathComponent)」失败：\(error.localizedDescription)"
+            externalFileError = String(localized: "Couldn’t reload “\(url.lastPathComponent)”: \(error.localizedDescription)")
         }
     }
 

@@ -47,7 +47,7 @@ It is not related to R Markdown, the document format for the R language.
 - macOS 27.0 or later
 - Xcode 27 or later, to build the app
 - The app has only been used on Apple silicon
-- The interface is in Simplified Chinese only
+- The interface is in English and Simplified Chinese, and follows your macOS language settings
 
 ## Build from source
 

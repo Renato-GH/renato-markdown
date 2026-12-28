@@ -40,7 +40,7 @@ struct R_MarkdownApp: App {
             CommandGroup(after: .pasteboard) {
                 FindCommands()
             }
-            CommandMenu("打开最近") {
+            CommandMenu("Open Recent") {
                 RecentFilesCommands(preferences: preferences)
             }
             // 并进系统「显示」菜单（单独 CommandMenu 会多出第二个同名菜单）
@@ -87,7 +87,7 @@ private struct NewWindowCommand: View {
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        Button("新建窗口") { openWindow(id: R_MarkdownApp.blankWindowID) }
+        Button("New Window") { openWindow(id: R_MarkdownApp.blankWindowID) }
             .keyboardShortcut("n")
     }
 }
@@ -97,15 +97,15 @@ private struct FileCommands: View {
     @FocusedValue(\.appModel) private var appModel
 
     var body: some View {
-        Button("打开…") { appModel?.showOpenPanel() }
+        Button("Open…") { appModel?.showOpenPanel() }
             .keyboardShortcut("o")
             .disabled(appModel == nil)
         Divider()
-        Button("保存") { appModel?.save() }
+        Button("Save") { appModel?.save() }
             .keyboardShortcut("s")
             .disabled(appModel == nil)
         Divider()
-        Button("关闭窗口") { closeKeyWindow() }
+        Button("Close Window") { closeKeyWindow() }
             .keyboardShortcut("w")
             .disabled(appModel == nil)
     }
@@ -122,16 +122,16 @@ private struct FindCommands: View {
     @FocusedValue(\.searchController) private var search
 
     var body: some View {
-        Button("查找…") { search?.show() }
+        Button("Find…") { search?.show() }
             .keyboardShortcut("f")
-        Button("查找下一个") { search?.next() }
+        Button("Find Next") { search?.next() }
             .keyboardShortcut("g")
-        Button("查找上一个") { search?.previous() }
+        Button("Find Previous") { search?.previous() }
             .keyboardShortcut("g", modifiers: [.shift])
         Divider()
-        Button("替换…") { search?.showReplace() }
+        Button("Replace…") { search?.showReplace() }
             .keyboardShortcut("f", modifiers: [.option, .command])
-        Button("用所选内容查找") { search?.useSelection() }
+        Button("Use Selection for Find") { search?.useSelection() }
             .keyboardShortcut("e")
     }
 }
@@ -164,7 +164,7 @@ private struct RecentFilesCommands: View {
 
     var body: some View {
         if preferences.recentFiles.isEmpty {
-            Button("无最近文件") {}
+            Button("No Recent Files") {}
                 .disabled(true)
         } else {
             ForEach(preferences.recentFiles, id: \.self) { path in
@@ -180,7 +180,7 @@ private struct RecentFilesCommands: View {
         let url = URL(fileURLWithPath: path)
         guard FileManager.default.fileExists(atPath: path) else {
             preferences.removeRecent(path)
-            appModel?.loadError = "文件已不存在：\(url.lastPathComponent)"
+            appModel?.loadError = String(localized: "The file no longer exists: \(url.lastPathComponent)")
             return
         }
         if let appModel {
@@ -196,11 +196,11 @@ private struct ZoomCommands: View {
     let preferences: Preferences
 
     var body: some View {
-        Button("放大") { preferences.zoomIn() }
+        Button("Zoom In") { preferences.zoomIn() }
             .keyboardShortcut("+", modifiers: .command)
-        Button("缩小") { preferences.zoomOut() }
+        Button("Zoom Out") { preferences.zoomOut() }
             .keyboardShortcut("-", modifiers: .command)
-        Button("实际大小") { preferences.resetZoom() }
+        Button("Actual Size") { preferences.resetZoom() }
             .keyboardShortcut("0")
     }
 }

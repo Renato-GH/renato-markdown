@@ -105,19 +105,19 @@ struct ContentView: View {
         .focusedSceneValue(\.searchController, search)
         // 错误提示
         .alert(
-            "出错",
+            "Something Went Wrong",
             isPresented: Binding(
                 get: { appModel.loadError != nil },
                 set: { if !$0 { appModel.loadError = nil } }
             )
         ) {
-            Button("好") { appModel.loadError = nil }
+            Button("OK") { appModel.loadError = nil }
         } message: {
             Text(appModel.loadError ?? "")
         }
         // 外部修改：有未保存改动时提示，避免静默丢失
         .alert(
-            "文件已被外部修改",
+            "File Changed by Another App",
             isPresented: Binding(
                 // setter 只收起提示，停 / 恢复监视交给按钮 action：SwiftUI 点任一按钮都会
                 // 回写 false，若 setter 也停监视，「重新加载」恢复的监视可能被紧随其后的它停掉。
@@ -125,20 +125,20 @@ struct ContentView: View {
                 set: { if !$0 { appModel.pendingExternalReload = false } }
             )
         ) {
-            Button("重新加载", role: .destructive) { appModel.confirmExternalReload() }
-            Button("保留修改", role: .cancel) { appModel.dismissExternalReload() }
+            Button("Reload", role: .destructive) { appModel.confirmExternalReload() }
+            Button("Keep My Changes", role: .cancel) { appModel.dismissExternalReload() }
         } message: {
             Text(appModel.pendingExternalReloadMessage)
         }
         // 文件被移动 / 删除，或重载失败
         .alert(
-            "文件不可用",
+            "File Unavailable",
             isPresented: Binding(
                 get: { appModel.externalFileError != nil },
                 set: { if !$0 { appModel.externalFileError = nil } }
             )
         ) {
-            Button("好") { appModel.externalFileError = nil }
+            Button("OK") { appModel.externalFileError = nil }
         } message: {
             Text(appModel.externalFileError ?? "")
         }
@@ -227,9 +227,9 @@ struct ContentView: View {
         }
         // 右侧栏开关 + 主题
         ToolbarItemGroup(placement: .primaryAction) {
-            paneToggle(.outline, label: "大纲", systemImage: "sidebar.left")
-            paneToggle(.editor, label: "编辑", systemImage: "square.and.pencil")
-            paneToggle(.preview, label: "预览", systemImage: "eye")
+            paneToggle(.outline, label: "Outline", help: "Show or hide the outline", systemImage: "sidebar.left")
+            paneToggle(.editor, label: "Editor", help: "Show or hide the editor", systemImage: "square.and.pencil")
+            paneToggle(.preview, label: "Preview", help: "Show or hide the preview", systemImage: "eye")
             Divider()
             themeMenu
         }
@@ -238,12 +238,17 @@ struct ContentView: View {
     // MARK: 标题栏（栏开关 + 主题）
 
     /// 栏开关：Toggle(.button) 显示当前开/关高亮态；绑定走带常驻约束的 toggle 方法。
-    private func paneToggle(_ pane: PaneVisibility.Pane, label: String, systemImage: String) -> some View {
+    private func paneToggle(
+        _ pane: PaneVisibility.Pane,
+        label: LocalizedStringKey,
+        help: LocalizedStringKey,
+        systemImage: String
+    ) -> some View {
         Toggle(isOn: paneBinding(pane)) {
             Label(label, systemImage: systemImage)
         }
         .toggleStyle(.button)
-        .help("显示 / 隐藏\(label)栏")
+        .help(help)
     }
 
     /// 栏显隐绑定：只改本窗口（编辑 / 预览至少其一常驻），同时记为新窗口的初始值。
@@ -262,16 +267,16 @@ struct ContentView: View {
     /// 主题切换（浅色 / 深色 / 跟随系统）。
     private var themeMenu: some View {
         Menu {
-            Picker("主题", selection: appearanceBinding) {
+            Picker("Appearance", selection: appearanceBinding) {
                 ForEach(AppearanceMode.allCases, id: \.self) { mode in
                     Label(mode.label, systemImage: mode.systemImage).tag(mode)
                 }
             }
             .pickerStyle(.inline)
         } label: {
-            Label("主题", systemImage: preferences.appearance.systemImage)
+            Label("Appearance", systemImage: preferences.appearance.systemImage)
         }
-        .help("切换外观")
+        .help("Change the appearance")
     }
 
     private var appearanceBinding: Binding<AppearanceMode> {
@@ -367,11 +372,11 @@ private struct EmptyStateView: View {
     var body: some View {
         VStack(spacing: Spacing.emptyStateStack) {
             EmptyStateArtwork()
-            Text("拖入 .md 文件，或按 ⌘O 打开")
+            Text("Drop a .md file here, or press ⌘O to open one")
                 .font(.system(size: Typography.baseSize))
                 .foregroundStyle(.secondary)
             Button(action: onNewDocument) {
-                Label("新建文档", systemImage: "square.and.pencil")
+                Label("New Document", systemImage: "square.and.pencil")
             }
             .padding(.top, Spacing.defaultStack)
         }

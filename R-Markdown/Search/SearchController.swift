@@ -67,7 +67,7 @@ final class SearchController {
     var countLabel: String {
         guard isActive else { return "" }
         let matches = highlight.matches
-        guard !matches.isEmpty else { return "无结果" }
+        guard !matches.isEmpty else { return String(localized: "No results") }
         let total = matches.count >= Self.maxMatches ? "\(Self.maxMatches)+" : "\(matches.count)"
         return "\((highlight.current ?? 0) + 1)/\(total)"
     }
