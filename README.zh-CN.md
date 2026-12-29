@@ -60,6 +60,13 @@ Renato Markdown 是一个小巧的 macOS 原生 Markdown 查看和编辑工具�
 3. **Team** 选你自己的，**Bundle Identifier** 改成你自己的，例如 `com.yourname.R-Markdown`。
 4. 运行目标选 **My Mac**，然后运行。
 
+不想改动工程文件的话，跳过第 3 步，在 `Config.xcconfig` 旁边新建 `Local.xcconfig`（Git 会忽略它）：
+
+```
+DEVELOPMENT_TEAM = 你的 Team ID
+PRODUCT_BUNDLE_IDENTIFIER = com.yourname.R-Markdown
+```
+
 可以使用免费的 Apple 账号，Xcode 里显示为 Personal Team。Apple 对它的限制是最多 10 个 App ID，描述文件 7 天后过期，使用了描述文件的 App 到期后需要重新构建。详见 [Apple 的账号说明](https://developer.apple.com/support/compare-memberships/)。
 
 ### 用命令行，不需要 Apple 账号

@@ -8,6 +8,9 @@ DerivedData/
 xcuserdata/
 *.moved-aside
 
+# 自己的签名设置（见 README）
+Local.xcconfig
+
 # Swift Package Manager
 .build/
 .swiftpm/

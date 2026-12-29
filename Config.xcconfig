@@ -1,0 +1,7 @@
+// App 名称、标识和签名。
+// 用自己的值：在旁边新建 Local.xcconfig 覆盖，不用改工程文件。
+PRODUCT_NAME = Renato Markdown
+PRODUCT_BUNDLE_IDENTIFIER = io.github.renato-gh.R-Markdown
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

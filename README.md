@@ -60,6 +60,13 @@ There is no prebuilt download.
 3. Choose your own **Team** and change the **Bundle Identifier** to one of your own, such as `com.yourname.R-Markdown`.
 4. Choose **My Mac** as the destination and run.
 
+To keep your settings out of the project file, skip step 3 and create `Local.xcconfig` next to `Config.xcconfig` instead. Git ignores it.
+
+```
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+PRODUCT_BUNDLE_IDENTIFIER = com.yourname.R-Markdown
+```
+
 You can use a free Apple Account, which Xcode shows as a Personal Team. Apple limits Personal Teams to 10 App IDs, and their provisioning profiles expire after 7 days, after which you need to rebuild an app that uses one. See [Apple's account overview](https://developer.apple.com/support/compare-memberships/).
 
 ### From the command line, without an Apple Account
