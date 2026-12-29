@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 110;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -25,11 +25,9 @@
 /* Begin PBXFrameworksBuildPhase section */
 		9F8EF33F2FE6CA4F00E04EBD /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				9F8C85312FE6D158008051CF /* Markdown in Frameworks */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
@@ -62,8 +60,6 @@
 				9F8EF3402FE6CA4F00E04EBD /* Resources */,
 			);
 			buildRules = (
-			);
-			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
 				9F8EF3442FE6CA4F00E04EBD /* R-Markdown */,
@@ -104,7 +100,7 @@
 			packageReferences = (
 				9F8C852F2FE6D158008051CF /* XCRemoteSwiftPackageReference "swift-markdown" */,
 			);
-			preferredProjectObjectVersion = 77;
+			preferredProjectObjectVersion = 110;
 			productRefGroup = 9F8EF3432FE6CA4F00E04EBD /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -117,25 +113,21 @@
 /* Begin PBXResourcesBuildPhase section */
 		9F8EF3402FE6CA4F00E04EBD /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		9F8EF33E2FE6CA4F00E04EBD /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		9F8EF34B2FE6CA5000E04EBD /* Debug */ = {
+		9F8EF34B2FE6CA5000E04EBD /* Debug configuration for PBXProject "R-Markdown" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -202,7 +194,7 @@
 			};
 			name = Debug;
 		};
-		9F8EF34C2FE6CA5000E04EBD /* Release */ = {
+		9F8EF34C2FE6CA5000E04EBD /* Release configuration for PBXProject "R-Markdown" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -261,7 +253,7 @@
 			};
 			name = Release;
 		};
-		9F8EF34E2FE6CA5000E04EBD /* Debug */ = {
+		9F8EF34E2FE6CA5000E04EBD /* Debug configuration for PBXNativeTarget "R-Markdown" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -294,7 +286,7 @@
 			};
 			name = Debug;
 		};
-		9F8EF34F2FE6CA5000E04EBD /* Release */ = {
+		9F8EF34F2FE6CA5000E04EBD /* Release configuration for PBXNativeTarget "R-Markdown" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -333,19 +325,17 @@
 		9F8EF33D2FE6CA4F00E04EBD /* Build configuration list for PBXProject "R-Markdown" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				9F8EF34B2FE6CA5000E04EBD /* Debug */,
-				9F8EF34C2FE6CA5000E04EBD /* Release */,
+				9F8EF34B2FE6CA5000E04EBD /* Debug configuration for PBXProject "R-Markdown" */,
+				9F8EF34C2FE6CA5000E04EBD /* Release configuration for PBXProject "R-Markdown" */,
 			);
-			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 		9F8EF34D2FE6CA5000E04EBD /* Build configuration list for PBXNativeTarget "R-Markdown" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				9F8EF34E2FE6CA5000E04EBD /* Debug */,
-				9F8EF34F2FE6CA5000E04EBD /* Release */,
+				9F8EF34E2FE6CA5000E04EBD /* Debug configuration for PBXNativeTarget "R-Markdown" */,
+				9F8EF34F2FE6CA5000E04EBD /* Release configuration for PBXNativeTarget "R-Markdown" */,
 			);
-			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
