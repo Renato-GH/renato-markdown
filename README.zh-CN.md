@@ -113,4 +113,4 @@ open "build/Build/Products/Release/Renato Markdown.app"
 
 [MIT](LICENSE) © 2026 Renato
 
-App 打包了 highlight.js 11.9.0 和 Mermaid 11.4.0，并使用 swift-markdown 0.8.0 和 swift-cmark 0.8.0。它们的许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+App 打包了 highlight.js 11.13.0 和 Mermaid 13.0.0，并使用 swift-markdown 0.9.0 和 swift-cmark 0.9.0。它们的许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

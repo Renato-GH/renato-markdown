@@ -113,4 +113,4 @@ This is a personal project, provided as is. I may not reply to issues or pull re
 
 [MIT](LICENSE) © 2026 Renato
 
-The app bundles highlight.js 11.9.0 and Mermaid 11.4.0, and uses swift-markdown 0.8.0 and swift-cmark 0.8.0. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for their licenses.
+The app bundles highlight.js 11.13.0 and Mermaid 13.0.0, and uses swift-markdown 0.9.0 and swift-cmark 0.9.0. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for their licenses.

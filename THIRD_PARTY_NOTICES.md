@@ -6,24 +6,23 @@ Renato Markdown itself is released under the [MIT License](LICENSE). It uses the
 
 | Component | Version | License | How it is used |
 |---|---|---|---|
-| [highlight.js](https://github.com/highlightjs/highlight.js) | 11.9.0 | BSD-3-Clause | Bundled: `R-Markdown/Resources/highlight.js`, `highlight-light.css`, `highlight-dark.css` |
-| [Mermaid](https://github.com/mermaid-js/mermaid) | 11.4.0 | MIT | Bundled: `R-Markdown/Resources/mermaid.js` |
-| [DOMPurify](https://github.com/cure53/DOMPurify) | 3.1.6 | MPL-2.0 OR Apache-2.0 (used here under Apache-2.0) | Included inside `mermaid.js` |
-| [swift-markdown](https://github.com/swiftlang/swift-markdown) | 0.8.0 | Apache-2.0 with Runtime Library Exception | Swift package, downloaded at build time and linked into the app |
-| [swift-cmark](https://github.com/swiftlang/swift-cmark) | 0.8.0 | BSD-2-Clause and others (see below) | Dependency of swift-markdown |
+| [highlight.js](https://github.com/highlightjs/highlight.js) | 11.13.0 | BSD-3-Clause | Bundled: `R-Markdown/Resources/highlight.js`, `highlight-light.css`, `highlight-dark.css` |
+| [Mermaid](https://github.com/mermaid-js/mermaid) | 13.0.0 | MIT | Bundled: `R-Markdown/Resources/mermaid.js` |
+| [swift-markdown](https://github.com/swiftlang/swift-markdown) | 0.9.0 | Apache-2.0 with Runtime Library Exception | Swift package, downloaded at build time and linked into the app |
+| [swift-cmark](https://github.com/swiftlang/swift-cmark) | 0.9.0 | BSD-2-Clause and others (see below) | Dependency of swift-markdown |
 
 The bundled files are unmodified copies of files published on npm:
 
 | File in this repository | Upstream file |
 |---|---|
-| `mermaid.js` | `mermaid@11.4.0` `dist/mermaid.min.js` |
-| `highlight.js` | `@highlightjs/cdn-assets@11.9.0` `highlight.min.js` |
-| `highlight-light.css` | `@highlightjs/cdn-assets@11.9.0` `styles/github.min.css` |
-| `highlight-dark.css` | `@highlightjs/cdn-assets@11.9.0` `styles/github-dark.min.css` |
+| `mermaid.js` | `mermaid@13.0.0` `dist/mermaid.min.js` |
+| `highlight.js` | `@highlightjs/cdn-assets@11.13.0` `highlight.min.js` |
+| `highlight-light.css` | `@highlightjs/cdn-assets@11.13.0` `styles/github.min.css` |
+| `highlight-dark.css` | `@highlightjs/cdn-assets@11.13.0` `styles/github-dark.min.css` |
 
-`mermaid.js` also contains code from the packages in [Packages included in mermaid.js](#packages-included-in-mermaidjs).
+`mermaid.js` also contains code derived from the projects in [Notices embedded in mermaid.js](#notices-embedded-in-mermaidjs).
 
-## highlight.js 11.9.0
+## highlight.js 11.13.0
 
 ```text
 BSD 3-Clause License
@@ -57,12 +56,12 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-## Mermaid 11.4.0
+## Mermaid 13.0.0
 
 ```text
 The MIT License (MIT)
 
-Copyright (c) 2014 - 2022 Knut Sveidqvist
+Copyright (c) 2014 - 2026 Knut Sveidqvist
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -83,22 +82,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## DOMPurify 3.1.6
-
-```text
-DOMPurify
-Copyright 2024 Dr.-Ing. Mario Heiderich, Cure53
-
-DOMPurify is free software; you can redistribute it and/or modify it under the
-terms of either:
-
-a) the Apache License Version 2.0, or
-b) the Mozilla Public License Version 2.0
-```
-
-Used under the Apache License 2.0. See [Apache License 2.0](#apache-license-20).
-
-## swift-markdown 0.8.0
+## swift-markdown 0.9.0
 
 Licensed under the [Apache License 2.0](#apache-license-20) with the Runtime Library Exception below.
 
@@ -156,7 +140,7 @@ https://github.com/apple/swift-cmark.
     * https://github.com/github/cmark-gfm
 ```
 
-## swift-cmark 0.8.0
+## swift-cmark 0.9.0
 
 ```text
 Copyright (c) 2014, John MacFarlane
@@ -331,96 +315,26 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-## Packages included in mermaid.js
+## Notices embedded in mermaid.js
 
-This list was derived from the source map published with `mermaid@11.4.0`.
-
-| Package | Version | License |
-|---|---|---|
-| @braintree/sanitize-url | 7.1.0 | MIT |
-| @chevrotain/cst-dts-gen | 11.0.3 | Apache-2.0 |
-| @chevrotain/gast | 11.0.3 | Apache-2.0 |
-| @chevrotain/regexp-to-ast | 11.0.3 | Apache-2.0 |
-| @chevrotain/utils | 11.0.3 | Apache-2.0 |
-| @iconify/utils | 2.1.33 | MIT |
-| chevrotain | 11.0.3 | Apache-2.0 |
-| chevrotain-allstar | 0.3.1 | MIT |
-| cose-base | 1.0.3 | MIT |
-| cose-base | 2.2.0 | MIT |
-| cytoscape | 3.30.2 | MIT |
-| cytoscape-cose-bilkent | 4.1.0 | MIT |
-| cytoscape-fcose | 2.2.0 | MIT |
-| d3 | 7.9.0 | ISC |
-| d3-array | 2.12.1 | BSD-3-Clause |
-| d3-array | 3.2.4 | ISC |
-| d3-axis | 3.0.0 | ISC |
-| d3-brush | 3.0.0 | ISC |
-| d3-chord | 3.0.1 | ISC |
-| d3-color | 3.1.0 | ISC |
-| d3-contour | 4.0.2 | ISC |
-| d3-delaunay | 6.0.4 | ISC |
-| d3-dispatch | 3.0.1 | ISC |
-| d3-drag | 3.0.0 | ISC |
-| d3-dsv | 3.0.1 | ISC |
-| d3-ease | 3.0.1 | BSD-3-Clause |
-| d3-fetch | 3.0.1 | ISC |
-| d3-force | 3.0.0 | ISC |
-| d3-format | 3.1.0 | ISC |
-| d3-geo | 3.1.1 | ISC |
-| d3-hierarchy | 3.1.2 | ISC |
-| d3-interpolate | 3.0.1 | ISC |
-| d3-path | 1.0.9 | BSD-3-Clause |
-| d3-path | 3.1.0 | ISC |
-| d3-polygon | 3.0.1 | ISC |
-| d3-quadtree | 3.0.1 | ISC |
-| d3-random | 3.0.1 | ISC |
-| d3-sankey | 0.12.3 | BSD-3-Clause |
-| d3-scale | 4.0.2 | ISC |
-| d3-scale-chromatic | 3.1.0 | ISC |
-| d3-selection | 3.0.0 | ISC |
-| d3-shape | 1.3.7 | BSD-3-Clause |
-| d3-shape | 3.2.0 | ISC |
-| d3-time | 3.1.0 | ISC |
-| d3-time-format | 4.1.0 | ISC |
-| d3-timer | 3.0.1 | ISC |
-| d3-transition | 3.0.1 | ISC |
-| d3-zoom | 3.0.0 | ISC |
-| dagre-d3-es | 7.0.11 | MIT |
-| dayjs | 1.11.13 | MIT |
-| debug | 4.3.7 | MIT |
-| dompurify | 3.1.6 | MPL-2.0 OR Apache-2.0 |
-| internmap | 2.0.3 | ISC |
-| js-yaml | 4.1.0 | MIT |
-| katex | 0.16.11 | MIT |
-| khroma | 2.1.0 | MIT |
-| langium | 3.0.0 | MIT |
-| layout-base | 1.0.2 | MIT |
-| layout-base | 2.0.1 | MIT |
-| lodash-es | 4.17.21 | MIT |
-| marked | 13.0.3 | MIT |
-| ms | 2.1.3 | MIT |
-| roughjs | 4.6.6 | MIT |
-| stylis | 4.3.4 | MIT |
-| ts-dedent | 2.2.0 | MIT |
-| uuid | 9.0.1 | MIT |
-| vscode-jsonrpc | 8.2.0 | MIT |
-| vscode-languageserver-textdocument | 1.0.12 | MIT |
-| vscode-languageserver-types | 3.17.5 | MIT |
-| vscode-uri | 3.0.8 | MIT |
-
-The packages licensed under Apache-2.0 are covered by [Apache License 2.0](#apache-license-20). The remaining license texts follow, with identical texts printed once.
-
-### BSD-3-Clause (1)
-
-Applies to:
-
-- d3-array 2.12.1: Copyright 2010-2020 Mike Bostock; All rights reserved.
-- d3-ease 3.0.1: Copyright 2010-2021 Mike Bostock; Copyright 2001 Robert Penner; All rights reserved.
-- d3-path 1.0.9: Copyright 2015-2016 Mike Bostock; All rights reserved.
-- d3-sankey 0.12.3: Copyright 2015, Mike Bostock; All rights reserved.
-- d3-shape 1.3.7: Copyright 2010-2015 Mike Bostock; All rights reserved.
+Mermaid 13 depends only on its own `@mermaid-js/*` packages, which are MIT-licensed. Some of them re-implement or port code from other projects. `mermaid.js` starts with these notices, reproduced here in full:
 
 ```text
+Third-party notices for mermaid
+===============================
+
+d3-sankey
+---------
+
+The CDN build (dist/mermaid.min.js, dist/mermaid.esm.min.mjs and its chunks) bundles
+@mermaid-js/diagram-sankey without its legal comments. That package's layout/d3-sankey.ts
+re-implements, step for step, d3-sankey's `sankey` layout and its four node aligns
+(https://github.com/d3/d3-sankey, release 0.12.3). d3-sankey is used under the
+BSD 3-Clause License:
+
+Copyright 2015, Mike Bostock
+All rights reserved.
+
 Redistribution and use in source and binary forms, with or without modification,
 are permitted provided that the following conditions are met:
 
@@ -445,104 +359,90 @@ LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
 ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-```
 
-### ISC (2)
+d3-array
+--------
 
-Applies to:
+The same bundled file copies d3-array's `sum`, `min` and `max` with their semantics
+(https://github.com/d3/d3-array, release 2.12.1). d3-array is used under the
+BSD 3-Clause License:
 
-- d3 7.9.0: Copyright 2010-2023 Mike Bostock
-- d3-array 3.2.4: Copyright 2010-2023 Mike Bostock
-- d3-axis 3.0.0: Copyright 2010-2021 Mike Bostock
-- d3-brush 3.0.0: Copyright 2010-2021 Mike Bostock
-- d3-chord 3.0.1: Copyright 2010-2021 Mike Bostock
-- d3-color 3.1.0: Copyright 2010-2022 Mike Bostock
-- d3-contour 4.0.2: Copyright 2012-2023 Mike Bostock
-- d3-delaunay 6.0.4: Copyright 2018-2021 Observable, Inc.; Copyright 2021 Mapbox
-- d3-dispatch 3.0.1: Copyright 2010-2021 Mike Bostock
-- d3-drag 3.0.0: Copyright 2010-2021 Mike Bostock
-- d3-dsv 3.0.1: Copyright 2013-2021 Mike Bostock
-- d3-fetch 3.0.1: Copyright 2016-2021 Mike Bostock
-- d3-force 3.0.0: Copyright 2010-2021 Mike Bostock
-- d3-format 3.1.0: Copyright 2010-2021 Mike Bostock
-- d3-hierarchy 3.1.2: Copyright 2010-2021 Mike Bostock
-- d3-interpolate 3.0.1: Copyright 2010-2021 Mike Bostock
-- d3-path 3.1.0: Copyright 2015-2022 Mike Bostock
-- d3-polygon 3.0.1: Copyright 2010-2021 Mike Bostock
-- d3-quadtree 3.0.1: Copyright 2010-2021 Mike Bostock
-- d3-random 3.0.1: Copyright 2010-2021 Mike Bostock
-- d3-scale 4.0.2: Copyright 2010-2021 Mike Bostock
-- d3-selection 3.0.0: Copyright 2010-2021 Mike Bostock
-- d3-shape 3.2.0: Copyright 2010-2022 Mike Bostock
-- d3-time 3.1.0: Copyright 2010-2022 Mike Bostock
-- d3-time-format 4.1.0: Copyright 2010-2021 Mike Bostock
-- d3-timer 3.0.1: Copyright 2010-2021 Mike Bostock
-- d3-transition 3.0.1: Copyright 2010-2021 Mike Bostock
-- d3-zoom 3.0.0: Copyright 2010-2021 Mike Bostock
-- internmap 2.0.3: Copyright 2021 Mike Bostock
+Copyright 2010-2020 Mike Bostock
+All rights reserved.
 
-```text
-Permission to use, copy, modify, and/or distribute this software for any purpose
-with or without fee is hereby granted, provided that the above copyright notice
-and this permission notice appear in all copies.
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
 
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
-FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
-INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
-OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
-TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
-THIS SOFTWARE.
-```
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
 
-### ISC (3)
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
 
-Applies to:
+* Neither the name of the author nor the names of contributors may be used to
+  endorse or promote products derived from this software without specific prior
+  written permission.
 
-- d3-geo 3.1.1: Copyright 2010-2024 Mike Bostock
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-```text
-Permission to use, copy, modify, and/or distribute this software for any purpose
-with or without fee is hereby granted, provided that the above copyright notice
-and this permission notice appear in all copies.
+d3-shape
+--------
 
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
-FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
-INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
-OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
-TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
-THIS SOFTWARE.
+The bundled @mermaid-js/diagram-sankey's layout/layout.ts re-implements d3-shape's
+`linkHorizontal` (https://github.com/d3/d3-shape, release 1.3.7). d3-shape is used under the
+BSD 3-Clause License:
 
-This license applies to GeographicLib, versions 1.12 and later.
+Copyright 2010-2015 Mike Bostock
+All rights reserved.
 
-Copyright 2008-2012 Charles Karney
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of
-this software and associated documentation files (the "Software"), to deal in
-the Software without restriction, including without limitation the rights to
-use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software is furnished to do so,
-subject to the following conditions:
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE AUTHORS OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
-CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-```
+* Neither the name of the author nor the names of contributors may be used to
+  endorse or promote products derived from this software without specific prior
+  written permission.
 
-### ISC (4)
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-Applies to:
+d3-hierarchy
+------------
 
-- d3-scale-chromatic 3.1.0: Copyright 2010-2024 Mike Bostock
+The CDN build also bundles @mermaid-js/diagram-treemap without its legal comments. That
+package's layout/tiles.ts and sum.ts re-implement, step for step, d3-hierarchy's `hierarchy`,
+`sum`, `sort` and `treemap` with `treemapSquarify`, `treemapDice`, `treemapSlice` and
+`treemapRound` (https://github.com/d3/d3-hierarchy, release 3.1.2). d3-hierarchy is used under
+the ISC License:
 
-```text
+ISC License
+
+Copyright 2010-2021 Mike Bostock
+
 Permission to use, copy, modify, and/or distribute this software for any purpose
 with or without fee is hereby granted, provided that the above copyright notice
 and this permission notice appear in all copies.
@@ -555,53 +455,43 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
-Apache-Style Software License for ColorBrewer software and ColorBrewer Color Schemes
+d3-format
+---------
 
-Copyright 2002 Cynthia Brewer, Mark Harrower, and The Pennsylvania State University
+The same package's format/d3-format.ts re-implements d3-format's `format` in its default
+locale (https://github.com/d3/d3-format, release 3.1.2). d3-format is used under the ISC
+License:
 
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use
-this file except in compliance with the License. You may obtain a copy of the
-License at
+ISC License
 
-http://www.apache.org/licenses/LICENSE-2.0
+Copyright 2010-2026 Mike Bostock
 
-Unless required by applicable law or agreed to in writing, software distributed
-under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
-CONDITIONS OF ANY KIND, either express or implied. See the License for the
-specific language governing permissions and limitations under the License.
-```
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
 
-### MIT (5)
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
 
-Applies to:
+venn.js
+-------
 
-- @braintree/sanitize-url 7.1.0: Copyright (c) 2017 Braintree
-- @iconify/utils 2.1.33: Copyright (c) 2021-PRESENT Vjacheslav Trushkin
-- chevrotain-allstar 0.3.1: Copyright 2022 TypeFox GmbH
-- cose-base 1.0.3: Copyright (c) 2019 - present, iVis@Bilkent.
-- cose-base 2.2.0: Copyright (c) 2019 - present, iVis@Bilkent.
-- cytoscape 3.30.2: Copyright (c) 2016-2024, The Cytoscape Consortium.
-- cytoscape-cose-bilkent 4.1.0: Copyright (c) 2016-2018, The Cytoscape Consortium.
-- cytoscape-fcose 2.2.0: Copyright (c) 2018 - present, iVis-at-Bilkent.
-- dayjs 1.11.13: Copyright (c) 2018-present, iamkun
-- debug 4.3.7: Copyright (c) 2014-2017 TJ Holowaychuk <tj@vision-media.ca>; Copyright (c) 2018-2021 Josh Junon
-- js-yaml 4.1.0: Copyright (C) 2011-2015 by Vitaly Puzrin
-- katex 0.16.11: Copyright (c) 2013-2020 Khan Academy and other contributors
-- khroma 2.1.0: Copyright (c) 2019-present Fabio Spampinato, Andrew Maney
-- langium 3.0.0: Copyright 2021 TypeFox GmbH
-- layout-base 1.0.2: Copyright (c) 2019 iVis@Bilkent
-- layout-base 2.0.1: Copyright (c) 2019 iVis@Bilkent
-- ms 2.1.3: Copyright (c) 2020 Vercel, Inc.
-- roughjs 4.6.6: Copyright (c) 2019 Preet Shihn
-- stylis 4.3.4: Copyright (c) 2016-present Sultan Tarimo
-- ts-dedent 2.2.0: Copyright (c) 2018 Tamino Martinius
-- uuid 9.0.1: Copyright (c) 2010-2020 Robert Kieffer and other contributors
-- vscode-jsonrpc 8.2.0: Copyright (c) Microsoft Corporation; All rights reserved.
-- vscode-languageserver-textdocument 1.0.12: Copyright (c) Microsoft Corporation; All rights reserved.
-- vscode-languageserver-types 3.17.5: Copyright (c) Microsoft Corporation; All rights reserved.
-- vscode-uri 3.0.8: Copyright (c) Microsoft
+The CDN build also bundles @mermaid-js/diagram-venn without its legal comments. That
+package's solver (solver/circles.ts, fmin.ts, index.ts, normalize.ts, regions.ts and solve.ts)
+is ported from venn.js's area-proportional circle layout, circle intersection areas, solution
+normalising and scaling, text centres and region paths (https://github.com/upsetjs/venn.js,
+release 2.0.0). venn.js is used under the MIT License:
 
-```text
+MIT License
+
+Copyright (c) 2013 Ben Frederickson
+Copyright (c) 2021 Samuel Gratzl
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
@@ -619,164 +509,141 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-```
 
-### MIT (6)
+fmin
+----
 
-Applies to:
+The same package's solver/fmin.ts is ported from fmin's `bisect`, `nelderMead` and
+`conjugateGradient` with its Wolfe line search, as venn.js 2.0.0 bundles them
+(https://github.com/benfred/fmin, release 0.0.4). fmin is used under the
+BSD 3-Clause License:
 
-- dagre-d3-es 7.0.11
+BSD 3-Clause License
 
-```text
-Original dagre-d3 copyright: Copyright (c) 2013 Chris Pettitt
-Original dagre copyright: Copyright (c) 2012-2014 Chris Pettitt
-Original graphlib copyright: Copyright (c) 2012-2014 Chris Pettitt
-
-Copyright (c) 2022-2024 Thibaut Lassalle, David Newell, Alois Klink, Sidharth Vinod and dagre-es contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-```
-
-### MIT (7)
-
-Applies to:
-
-- lodash-es 4.17.21: Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
-
-```text
-Based on Underscore.js, copyright Jeremy Ashkenas,
-DocumentCloud and Investigative Reporters & Editors <http://underscorejs.org/>
-
-This software consists of voluntary contributions made by many
-individuals. For exact contribution history, see the revision history
-available at https://github.com/lodash/lodash
-
-The following license applies to all parts of this software except as
-documented below:
-
-====
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-"Software"), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
-LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
-WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-====
-
-Copyright and related rights for sample code are waived via CC0. Sample
-code is defined as all source code displayed within the prose of the
-documentation.
-
-CC0: http://creativecommons.org/publicdomain/zero/1.0/
-
-====
-
-Files located in the node_modules and vendor directories are externally
-maintained libraries used by this software which have their own
-licenses; we recommend you read them, as their terms may differ from the
-terms above.
-```
-
-### MIT (8)
-
-Applies to:
-
-- marked 13.0.3
-
-```text
-## Contribution License Agreement
-
-If you contribute code to this project, you are implicitly allowing your code
-to be distributed under the MIT license. You are also implicitly verifying that
-all code is your original work. `</legalese>`
-
-## Marked
-
-Copyright (c) 2018+, MarkedJS (https://github.com/markedjs/)
-Copyright (c) 2011-2018, Christopher Jeffrey (https://github.com/chjj/)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-## Markdown
-
-Copyright © 2004, John Gruber
-http://daringfireball.net/
+Copyright 2016, Ben Frederickson
 All rights reserved.
 
-Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
 
-* Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
-* Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
-* Neither the name “Markdown” nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
 
-This software is provided by the copyright holders and contributors “as is” and any express or implied warranties, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose are disclaimed. In no event shall the copyright owner or contributors be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, procurement of substitute goods or services; loss of use, data, or profits; or business interruption) however caused and on any theory of liability, whether in contract, strict liability, or tort (including negligence or otherwise) arising in any way out of the use of this software, even if advised of the possibility of such damage.
-```
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
 
-### Notices embedded in cytoscape
+* Neither the name of the author nor the names of contributors may be used to
+  endorse or promote products derived from this software without specific prior
+  written permission.
 
-`mermaid.js` keeps these notices from cytoscape at the end of the file:
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-```text
-(*!
-Embeddable Minimum Strictly-Compliant Promises/A+ 1.1.1 Thenable
-Copyright (c) 2013-2014 Ralf S. Engelschall (http://engelschall.com)
-Licensed under The MIT License (http://opensource.org/licenses/MIT)
-*)
-(*!
-Event object based on jQuery events, MIT license
+ZenUML Core
+-----------
 
-https://jquery.org/license/
-https://tldrlegal.com/license/mit-license
-https://github.com/jquery/jquery/blob/master/src/event.js
-*)
-(*! Bezier curve function generator. Copyright Gaetan Renaudeau. MIT License: http://en.wikipedia.org/wiki/MIT_License *)
-(*! Runge-Kutta spring physics function generator. Adapted from Framer.js, copyright Koen Bok. MIT License: http://en.wikipedia.org/wiki/MIT_License *)
+Adapted from https://github.com/mermaid-js/zenuml-core for Mermaid’s native renderer.
+
+MIT License
+
+Copyright (c) 2022 Peng Xiao
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Third-party notices for @mermaid-js/core
+========================================
+
+@braintree/sanitize-url
+-----------------------
+
+The control-character, entity and escape stripping in the file below is a port of
+@braintree/sanitize-url (https://github.com/braintree/sanitize-url). @braintree/sanitize-url is
+used under the MIT License:
+
+  src/svg/url.ts
+
+MIT License
+
+Copyright (c) 2017 Braintree
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+mermaid-ascii
+-------------
+
+The text-grid kit below is ported from mermaid-ascii
+(https://github.com/AlexanderGrooff/mermaid-ascii) at commit 5a9df15: its canvas, glyph tables,
+junction merging and cell-text drawing (pkg/graph/draw.go, pkg/graph/arrow.go). Its placement,
+router and parser are not ported. Each file's header says what it took and what changed.
+mermaid-ascii is used under the MIT License:
+
+  src/ascii/canvas.ts
+  src/ascii/draw.ts
+  src/ascii/glyphs.ts
+  src/ascii/measurer.ts
+
+MIT License
+
+Copyright (c) 2023 Alexander Grooff
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```
 
 ## Apache License 2.0
