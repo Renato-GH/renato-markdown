@@ -25,6 +25,15 @@
     --search-match-bg: light-dark(rgb(255 214 10 / 0.35), rgb(255 214 10 / 0.30));
     --search-current-bg: rgb(255 214 10);
     --search-current-fg: #1d1d1f;
+    /* 代码块复制按钮（改 --code-copy-rest-opacity 为 0.7 或 1 即可从悬停显示切为常驻显示） */
+    --code-copy-rest-opacity: 0;
+    --code-copy-size: 1.85rem;
+    --code-copy-icon-size: 1rem;
+    --code-copy-offset: 0.55rem;
+    --code-copy-radius: 0.35rem;
+    --code-copy-border-width: 1px;
+    --code-copy-transition: 0.15s ease;
+    --success-color: light-dark(#1a7f37, #3fb950);
 }
 
 /* 统一搜索高亮（CSS Custom Highlight API，PreviewWebView.searchJS 维护） */
@@ -95,6 +104,62 @@ pre {
     margin: 0 0 1em;
 }
 pre code { background: none; padding: 0; font-size: 1em; }
+
+/* 代码块容器与右上角复制按钮（悬停显示；由 :root 的 --code-copy-rest-opacity 控制默认显隐） */
+/* 限定带 data-source-line / data-rmd-copy，避免陌生 Markdown 内嵌 HTML 用同名 class 伪造按钮样式 */
+.code-block[data-source-line] {
+    position: relative;
+    margin: 0 0 1em;
+}
+.code-block[data-source-line] > pre {
+    margin: 0;
+}
+button.code-copy[data-rmd-copy] {
+    position: absolute;
+    top: var(--code-copy-offset);
+    right: var(--code-copy-offset);
+    width: var(--code-copy-size);
+    height: var(--code-copy-size);
+    padding: 0;
+    font-size: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--code-copy-border-width) solid var(--border-color);
+    border-radius: var(--code-copy-radius);
+    background: var(--code-bg);
+    color: var(--muted-color);
+    cursor: pointer;
+    opacity: var(--code-copy-rest-opacity);
+    transition: opacity var(--code-copy-transition),
+                color var(--code-copy-transition),
+                background-color var(--code-copy-transition),
+                border-color var(--code-copy-transition);
+    user-select: none;
+    -webkit-user-select: none;
+}
+.code-block[data-source-line]:hover > button.code-copy[data-rmd-copy],
+button.code-copy[data-rmd-copy]:focus-visible,
+button.code-copy[data-rmd-copy].copied {
+    opacity: 1;
+}
+button.code-copy[data-rmd-copy]:hover {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+button.code-copy[data-rmd-copy].copied {
+    color: var(--success-color);
+    border-color: var(--success-color);
+}
+button.code-copy[data-rmd-copy] svg {
+    width: var(--code-copy-icon-size);
+    height: var(--code-copy-icon-size);
+    display: block;
+    pointer-events: none;
+}
+button.code-copy[data-rmd-copy] .icon-check { display: none; }
+button.code-copy[data-rmd-copy].copied .icon-copy { display: none; }
+button.code-copy[data-rmd-copy].copied .icon-check { display: block; }
 
 blockquote {
     margin: 0 0 1em;

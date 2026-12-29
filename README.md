@@ -20,7 +20,7 @@ It is not related to R Markdown, the document format for the R language.
 **Preview**
 
 - Headings, lists, tables, task lists, strikethrough, block quotes, code blocks and images, including local images with relative or absolute paths.
-- Syntax highlighting for 36 languages (highlight.js).
+- Syntax highlighting for 36 languages (highlight.js), and a copy button that appears when you point at a code block.
 - Mermaid diagrams, rendered offline.
 - Links to headings within the document. Web links open in your default browser, and links to local Markdown files open in a new window.
 - Embedded HTML is filtered through an allowlist, and the page runs under a Content Security Policy that blocks scripts from the document.

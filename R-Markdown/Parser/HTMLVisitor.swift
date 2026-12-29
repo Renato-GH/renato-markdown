@@ -115,9 +115,12 @@ struct HTMLVisitor: MarkupVisitor {
             html += "\(escapeHTML(codeBlock.code))</pre>\n"
             return
         }
-        openBlock(codeBlock, tag: "pre")
+        // 外层 .code-block 承载 data-source-line 与复制按钮，避免横向滚动代码时按钮跟着滚走
+        openBlock(codeBlock, tag: "div", attributes: "class=\"code-block\"")
         let cls = lang.isEmpty ? "" : " class=\"language-\(escapeAttribute(lang))\""
-        html += "<code\(cls)>\(escapeHTML(codeBlock.code))</code></pre>\n"
+        html += "<pre><code\(cls)>\(escapeHTML(codeBlock.code))</code></pre>"
+        html += copyButtonHTML
+        html += "</div>\n"
     }
 
     mutating func visitBlockQuote(_ blockQuote: BlockQuote) {
@@ -268,6 +271,25 @@ struct HTMLVisitor: MarkupVisitor {
     }
 
     // MARK: 工具
+
+    /// 代码块复制按钮（纯 SVG 无文本节点，不干扰统一搜索高亮；点击经 PreviewWebView 的 rmdCopy bridge 写剪贴板）。
+    /// 带 button 标签与 data-rmd-copy 属性（均不在 HTMLSanitizer 白名单内），防止陌生 Markdown 内嵌 HTML 伪造按钮。
+    /// 两种状态的文字都放在 data-* 里，由 PreviewWebView.copyListenerJS 读取，脚本里不写界面文字。
+    private var copyButtonHTML: String {
+        let label = escapeAttribute(String(localized: "Copy code"))
+        let copiedLabel = escapeAttribute(String(localized: "Copied"))
+        return """
+        <button type="button" class="code-copy" data-rmd-copy data-label="\(label)" data-copied-label="\(copiedLabel)" aria-label="\(label)" title="\(label)">\
+        <svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\
+        <rect x="2.5" y="5.5" width="8" height="8" rx="1.5"/>\
+        <path d="M5.5 5.5V4A1.5 1.5 0 0 1 7 2.5h5A1.5 1.5 0 0 1 13.5 4v5A1.5 1.5 0 0 1 12 10.5h-1.5"/>\
+        </svg>\
+        <svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\
+        <path d="M3 8.5l3.2 3.2L13 4.8"/>\
+        </svg>\
+        </button>
+        """
+    }
 
     private func checkboxHTML(_ checkbox: Checkbox) -> String {
         switch checkbox {

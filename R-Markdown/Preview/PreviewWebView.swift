@@ -11,6 +11,8 @@
 //  本地图片：baseURL 指向文档目录的 rmd-file scheme（LocalImageSchemeHandler）。
 //  v1.4 统一搜索：CSS Custom Highlight API 高亮渲染后文本里的匹配（best-effort，计数以源码为准），
 //      当前项按 data-source-line 定位到所在块；body 增量替换后重画。
+//  v1.5 代码块复制：rmdCopy bridge 经主页面不可伪造按钮校验（button + data-rmd-copy + data-source-line）
+//      把直接子 <pre><code> 文本写入系统剪贴板，空串忽略。
 //
 
 import AppKit
@@ -49,13 +51,20 @@ struct PreviewWebView: NSViewRepresentable {
     /// 预览→编辑 回调 bridge 名称（JS postMessage 与 Swift add 用同一名字）。
     private static let scrollBridge = "rmdScroll"
 
+    /// 代码块复制回调 bridge 名称（JS postMessage → Swift 写 NSPasteboard，绕开自定义 scheme 非安全上下文限制）。
+    private static let copyBridge = "rmdCopy"
+
+    /// 复制成功对勾反馈停留时长（毫秒）。
+    private static let copyFeedbackDurationMs = 1500
+
     func makeNSView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
         // Updated to the non‑deprecated API for enabling JavaScript.
         config.defaultWebpagePreferences.allowsContentJavaScript = true
-        // 预览→编辑 回调 bridge
+        // 预览→编辑 / 代码块复制 回调 bridge
         let uc = WKUserContentController()
         uc.add(context.coordinator, name: Self.scrollBridge)
+        uc.add(context.coordinator, name: Self.copyBridge)
         config.userContentController = uc
         config.setURLSchemeHandler(LocalImageSchemeHandler(), forURLScheme: LocalImageSchemeHandler.scheme)
 
@@ -103,6 +112,10 @@ struct PreviewWebView: NSViewRepresentable {
         coord.fontScale = fontScale
         coord.searchHighlight = searchHighlight
         if coord.isReady { coord.applyPending(webView) }
+    }
+
+    static func dismantleNSView(_ webView: WKWebView, coordinator: Coordinator) {
+        webView.configuration.userContentController.removeAllScriptMessageHandlers()
     }
 
     /// 定位第 line 行对应的预览元素：精确行优先，否则取最近 data-source-line ≤ line。
@@ -153,6 +166,38 @@ struct PreviewWebView: NSViewRepresentable {
     })();
     """
 
+    /// 代码块复制监听（window 级事件委托，body 增量替换不受影响）：
+    /// 仅认 HTMLVisitor 生成的 button[data-rmd-copy] 与带 data-source-line 的 .code-block 直接子 <pre><code>
+    /// （sanitizer 剥离 button 与 data-*，防止陌生 HTML 伪造按钮写剪贴板）；去掉 cmark 附带的末尾单个换行，空串忽略。
+    private static let copyListenerJS = """
+    (function(){
+        if (window.__rmdCopyBound) return;
+        window.__rmdCopyBound = true;
+        document.addEventListener('click', function(e){
+            var btn = e.target && e.target.closest && e.target.closest('button.code-copy[data-rmd-copy]');
+            if (!btn || btn.tagName !== 'BUTTON' || !btn.hasAttribute('data-rmd-copy')) return;
+            var block = btn.closest('.code-block[data-source-line]');
+            var code = block && block.querySelector(':scope > pre > code');
+            if (!code) return;
+            var text = code.textContent.replace(/\\n$/, '');
+            if (!text) return;
+            if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.\(copyBridge)) {
+                window.webkit.messageHandlers.\(copyBridge).postMessage(text);
+            }
+            btn.classList.add('copied');
+            btn.setAttribute('aria-label', btn.dataset.copiedLabel);
+            btn.setAttribute('title', btn.dataset.copiedLabel);
+            if (btn._rmdCopyTimer) clearTimeout(btn._rmdCopyTimer);
+            btn._rmdCopyTimer = setTimeout(function(){
+                btn.classList.remove('copied');
+                btn.setAttribute('aria-label', btn.dataset.label);
+                btn.setAttribute('title', btn.dataset.label);
+                btn._rmdCopyTimer = null;
+            }, \(copyFeedbackDurationMs));
+        });
+    })();
+    """
+
     /// Mermaid 初始化 + 渲染：浅深主题跟随 prefers-color-scheme；securityLevel 默认 strict（防危险 HTML）。
     /// 连线颜色 / 粗细由 styles.css 用 !important 覆盖（stroke / stroke-width），
     /// 主题切换由 CSS（--accent-color 为 light-dark）实时驱动，无需在此重渲。
@@ -197,7 +242,7 @@ struct PreviewWebView: NSViewRepresentable {
             var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
                 acceptNode: function(n) {
                     var p = n.parentElement;
-                    if (!p || p.closest('script,style,.mermaid')) return NodeFilter.FILTER_REJECT;
+                    if (!p || p.closest('script,style,.mermaid,.code-copy')) return NodeFilter.FILTER_REJECT;
                     return NodeFilter.FILTER_ACCEPT;
                 }
             });
@@ -421,8 +466,9 @@ struct PreviewWebView: NSViewRepresentable {
             webView.evaluateJavaScript("if (window.hljs) { hljs.highlightAll(); }")
             // Mermaid 图表：初始化（按浅深主题）+ 渲染所有 .mermaid
             webView.evaluateJavaScript(PreviewWebView.mermaidInitRunJS)
-            // 注入预览滚动监听（window 级，body 增量替换不影响）
+            // 注入预览滚动监听与代码块复制监听（window 级，body 增量替换不影响）
             webView.evaluateJavaScript(PreviewWebView.scrollListenerJS)
+            webView.evaluateJavaScript(PreviewWebView.copyListenerJS)
             // 统一搜索函数（window 级）；整页加载后高亮全部丢失，重画
             webView.evaluateJavaScript(PreviewWebView.searchJS)
             invalidateSearchHighlight()
@@ -432,11 +478,21 @@ struct PreviewWebView: NSViewRepresentable {
         }
 
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-            // 只收主页面的数值消息；NaN / 无穷 / 超大值直接 Int() 会 trap 崩掉整个 App，先挡掉。
-            guard message.name == PreviewWebView.scrollBridge, message.frameInfo.isMainFrame,
-                  let v = (message.body as? NSNumber)?.doubleValue,
-                  v.isFinite, v >= 1, v <= Double(Int32.max) else { return }
-            onPreviewScroll?(Int(v))
+            guard message.frameInfo.isMainFrame else { return }
+            switch message.name {
+            case PreviewWebView.scrollBridge:
+                // 只收主页面的数值消息；NaN / 无穷 / 超大值直接 Int() 会 trap 崩掉整个 App，先挡掉。
+                guard let v = (message.body as? NSNumber)?.doubleValue,
+                      v.isFinite, v >= 1, v <= Double(Int32.max) else { return }
+                onPreviewScroll?(Int(v))
+            case PreviewWebView.copyBridge:
+                guard let text = message.body as? String, !text.isEmpty else { return }
+                let pb = NSPasteboard.general
+                pb.clearContents()
+                _ = pb.setString(text, forType: .string)
+            default:
+                break
+            }
         }
     }
 }
