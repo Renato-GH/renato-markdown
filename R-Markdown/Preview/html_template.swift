@@ -40,6 +40,7 @@ enum HTMLTemplate {
         <style>\(css)</style>
         <script nonce="\(nonce)">\(highlightScript)</script>
         <script nonce="\(nonce)">\(mermaidScript)</script>
+        <script nonce="\(nonce)">\(mermaidNoAutoStart)</script>
         </head>
         <body>\(body)</body>
         </html>
@@ -76,6 +77,9 @@ enum HTMLTemplate {
 
     /// Mermaid 图表脚本（常驻 head；缺失时空字符串，mermaid 代码块退化为普通代码块）。
     static let mermaidScript: String = loadResource("mermaid", "js") ?? ""
+
+    /// 关掉 Mermaid 的自动渲染：它会在页面 load 时抢先用默认浅色主题画完，didFinish 里按深浅色设置的主题就不再生效。
+    private static let mermaidNoAutoStart = "if (window.mermaid) { mermaid.initialize({ startOnLoad: false }); }"
 
     /// 从 bundle 读取资源文本。
     private static func loadResource(_ name: String, _ ext: String) -> String? {

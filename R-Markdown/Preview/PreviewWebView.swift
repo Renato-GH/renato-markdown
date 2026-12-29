@@ -198,18 +198,29 @@ struct PreviewWebView: NSViewRepresentable {
     })();
     """
 
-    /// Mermaid 初始化 + 渲染：浅深主题跟随 prefers-color-scheme；securityLevel 默认 strict（防危险 HTML）。
-    /// 连线颜色 / 粗细由 styles.css 用 !important 覆盖（stroke / stroke-width），
-    /// 主题切换由 CSS（--accent-color 为 light-dark）实时驱动，无需在此重渲。
-    private static let mermaidInitRunJS = """
-    if (window.mermaid) {
-        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        mermaid.initialize({
-            startOnLoad: false,
-            theme: dark ? 'dark' : 'default'
-        });
-        mermaid.run();
-    }
+    /// Mermaid 渲染：外观全用 Mermaid 自带主题（深色 dark / 浅色 default），不写自定义样式；securityLevel 默认 strict（防危险 HTML）。
+    /// 渲染后 <pre> 里的源码会被 SVG 顶掉，先存在元素上；系统切换深浅色时还原源码再重画（直接重跑会报语法错误）。
+    /// 每次渲染排队执行，免得切换主题时与上一轮互相覆盖。单张图写错由 Mermaid 在原位画出提示，不影响其他图。
+    private static let mermaidRenderJS = """
+    (function(){
+        if (!window.mermaid || window.rmdRenderMermaid) return;
+        var dark = window.matchMedia('(prefers-color-scheme: dark)');
+        var queue = Promise.resolve();
+        window.rmdRenderMermaid = function(redraw) {
+            queue = queue.then(function(){
+                mermaid.initialize({ startOnLoad: false, theme: dark.matches ? 'dark' : 'default' });
+                document.querySelectorAll('pre.mermaid').forEach(function(el){
+                    if (el.rmdSource === undefined) { el.rmdSource = el.textContent; }
+                    else if (redraw) {
+                        el.textContent = el.rmdSource;
+                        el.removeAttribute('data-processed');
+                    }
+                });
+                return mermaid.run({ querySelector: 'pre.mermaid' });
+            }).catch(function(){});
+        };
+        dark.addEventListener('change', function(){ rmdRenderMermaid(true); });
+    })();
     """
 
     /// 统一搜索高亮：rmdSearch(query, 各匹配源码行号, 当前序号, 是否滚动)。window 级，body 替换后仍在。
@@ -342,7 +353,7 @@ struct PreviewWebView: NSViewRepresentable {
             webView.evaluateJavaScript("""
             \(setBodyJS(body))
             if (window.hljs) { hljs.highlightAll(); }
-            if (window.mermaid) { mermaid.run(); }
+            if (window.rmdRenderMermaid) { rmdRenderMermaid(); }
             """)
         }
 
@@ -464,8 +475,9 @@ struct PreviewWebView: NSViewRepresentable {
             }
             // 首屏高亮：head 的 highlight.js 已就绪，高亮所有 <pre><code>
             webView.evaluateJavaScript("if (window.hljs) { hljs.highlightAll(); }")
-            // Mermaid 图表：初始化（按浅深主题）+ 渲染所有 .mermaid
-            webView.evaluateJavaScript(PreviewWebView.mermaidInitRunJS)
+            // Mermaid 图表：装好渲染函数（window 级，含深浅色切换监听）+ 渲染所有 .mermaid
+            webView.evaluateJavaScript(PreviewWebView.mermaidRenderJS)
+            webView.evaluateJavaScript("if (window.rmdRenderMermaid) { rmdRenderMermaid(); }")
             // 注入预览滚动监听与代码块复制监听（window 级，body 增量替换不影响）
             webView.evaluateJavaScript(PreviewWebView.scrollListenerJS)
             webView.evaluateJavaScript(PreviewWebView.copyListenerJS)

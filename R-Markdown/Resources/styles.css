@@ -19,8 +19,6 @@
     --deco-line-height: 3px;
     --deco-line-radius: 2px;
     --deco-line-opacity: 0.5;
-    /* Mermaid 连线粗细：数值越大越粗（建议档：1px 细 / 1.5px 标准 / 2px 粗 / 3px 很粗） */
-    --mermaid-line-width: 2.5px;
     /* 统一搜索高亮（v1.4，与编辑栏的系统查找黄一致）：全部匹配半透明，当前项实色 + 深色文字 */
     --search-match-bg: light-dark(rgb(255 214 10 / 0.35), rgb(255 214 10 / 0.30));
     --search-current-bg: rgb(255 214 10);
@@ -232,38 +230,4 @@ li:has(> input[type="checkbox"]) {
 li:has(> input[type="checkbox"]) > p {
     display: inline;
     margin: 0;
-}
-
-/*
- * Mermaid 连线 / 文字：JS 只做 initialize(theme) + run()（见 PreviewWebView.mermaidInitRunJS），
- * 不设 themeVariables.lineColor（实测对 flowchart 边线不生效）——颜色全靠这里覆盖。
- * 各图表类型的连线 class 逐个列出（grep mermaid.js 确认的真实 class）：flowchart（edge-thickness-* /
- * flowchart-link / edgePaths 容器）、sequence（messageLine* / actor-line）、class（relation）、
- * state（transition）。
- * 粗细改 :root 的 --mermaid-line-width；!important 覆盖 Mermaid 运行时的内联 stroke-width。
- */
-.mermaid .edge-thickness-normal,
-.mermaid .edge-thickness-thick,
-.mermaid .flowchart-link,
-.mermaid .edgePaths path,
-.mermaid [class*="messageLine"],
-.mermaid .actor-line,
-.mermaid .relation,
-.mermaid .transition {
-    stroke: var(--accent-color) !important;
-    stroke-width: var(--mermaid-line-width) !important;
-}
-
-/* 箭头头（marker）：Mermaid 默认填固定灰（#444 等），覆盖为主题强调色 */
-.mermaid marker path,
-.mermaid marker polygon {
-    fill: var(--accent-color) !important;
-}
-
-/* 文字：框外文字（sequence 消息 / actor 名、gantt 任务、pie 图例、state 转移标签）深色下常偏弱糊成一团，
-   统一用正文色保证对比度。.mermaid text 命中所有 SVG 文字（含节点内），但安全：--text-color 与 Mermaid
-   默认节点填充同向（浅主题深字 / 深主题浅字），对比度有保障；用户 style nodeId fill:..,color:.. 反向配色时，
-   Mermaid 以内联 style="fill:.. !important" 应用，级联压过本规则，用户配色仍生效。 */
-.mermaid text {
-    fill: var(--text-color) !important;
 }
